@@ -101,6 +101,9 @@ model Transaction {
   createdBy   String    // User ID of who created this transaction
   createdByUser User    @relation(fields: [createdBy], references: [id], onDelete: Cascade)
   createdAt   DateTime  @default(now())
+  /// How the row came in, set once when it is created and never edited: "wallet" for a payment the
+  /// Apple Pay automation logged; null for one typed (or scanned) in the app.
+  source      String?
   placements  TransactionPlacement[]
   /// Last writer's database transaction, set by a trigger; the `/sync` feed's cursor. See the
   /// offline_sync migration.
