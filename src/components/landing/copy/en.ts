@@ -5,6 +5,14 @@ import { FREE_TRIAL_DAYS } from "./shared";
  * The other languages are typed against this one.
  */
 const en = {
+  /** Search result and link preview (the preview image is English). */
+  meta: {
+    title: "PennySave: the budget app that logs Apple Pay for you",
+    description:
+      "Apple Pay payments land in your budget on their own, with no bank login. Share budgets with your partner and see what’s left. Free to start on iPhone.",
+    imageAlt:
+      "PennySave on iPhone: a $4.80 Apple Pay payment at Corner Café logs itself as Eating out, next to the line “Pay with Apple Pay. It’s already in your budget.”",
+  },
   nav: {
     how: "How it works",
     together: "Together",
