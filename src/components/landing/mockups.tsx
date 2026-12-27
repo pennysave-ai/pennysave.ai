@@ -128,6 +128,21 @@ export function PhoneMockup({ t, m }: Props) {
               </div>
             </div>
 
+            <div className="pay-banner absolute inset-x-3 top-[58px] z-10 flex items-center gap-3 rounded-[22px] border border-white/14 bg-[rgba(27,27,51,.86)] px-3.5 py-3 shadow-[0_18px_40px_rgba(0,0,0,.45)] backdrop-blur-xl">
+              <span className="flex size-[38px] flex-none items-center justify-center rounded-[10px] bg-white text-card">
+                <ContactlessIcon width={20} height={20} />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="text-[13px] font-medium">PennySave</span>
+                <span className="truncate text-[12px] text-ink-label">
+                  {m.transactions[0].n} · {m.money.coffee} · {t.cat.eat}
+                </span>
+              </span>
+              <span className="self-start text-[11px] text-ink-quiet">
+                {t.hero.now}
+              </span>
+            </div>
+
             <div className="dash-sheet absolute inset-x-0 top-[418px] bottom-0 flex flex-col overflow-hidden rounded-t-[32px] border-t border-white/14 bg-[#1B1B33] shadow-[0_-18px_44px_rgba(0,0,0,.45)]">
               <div className="flex justify-center pt-2.5 pb-1.5">
                 <span className="h-1 w-10 rounded-full bg-white/30" />
@@ -148,7 +163,7 @@ export function PhoneMockup({ t, m }: Props) {
                   key={r.n}
                   className={`mx-2 flex items-center gap-3 px-2.5 py-[9px] ${
                     r.applePay
-                      ? "rounded-[16px] border border-orchid-mist/35 bg-orchid/12"
+                      ? "pay-row rounded-[16px] border border-orchid-mist/35 bg-orchid/12"
                       : ""
                   }`}
                 >
@@ -381,6 +396,68 @@ export function WidgetMockup({ t, m }: Props) {
       <span className="text-[11px] opacity-90">{t.month.widgetLeft}</span>
       <span className="mt-auto h-1.5 overflow-hidden rounded-full bg-white/25">
         <span className="block h-full w-[64%] bg-white" />
+      </span>
+    </div>
+  );
+}
+
+/** Apple Pay card: a Wallet card tap turning into a categorised payment. */
+export function AutoImportMockup({ t, m }: Props) {
+  return (
+    <div aria-hidden className="flex flex-wrap items-center gap-3">
+      <span className="flex h-[74px] w-[116px] flex-none flex-col justify-between rounded-[14px] bg-[linear-gradient(135deg,#3A3A5C,#1B1B33)] p-3 shadow-[0_14px_30px_rgba(0,0,0,.4)] ring-1 ring-white/12">
+        <ContactlessIcon width={18} height={18} className="text-white/80" />
+        <span className="flex gap-1">
+          {[0, 1, 2, 3].map((i) => (
+            <span key={i} className="h-1 w-3 rounded-full bg-white/35" />
+          ))}
+        </span>
+      </span>
+      <span className="h-px w-8 flex-none border-t border-dashed border-orchid-mist/60 max-sm:hidden" />
+      <span className="flex min-w-[220px] flex-1 items-center gap-3 rounded-[16px] border border-orchid-mist/35 bg-orchid/12 px-3.5 py-3">
+        <span className="flex size-9 flex-none items-center justify-center rounded-[12px] border border-white/12 bg-white/7 text-[15px]">
+          {m.transactions[0].e}
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="truncate text-[13.5px]">{m.transactions[0].n}</span>
+          <span className="flex items-center gap-1 truncate text-[11px] text-ink-quiet">
+            <ContactlessIcon
+              width={11}
+              height={11}
+              className="flex-none text-mint"
+            />
+            {t.cat.eat}
+          </span>
+        </span>
+        <span className="text-[13.5px] font-medium tabular-nums">
+          {m.money.coffee}
+        </span>
+      </span>
+    </div>
+  );
+}
+
+/** Receipt card: a paper receipt inside scan brackets, amount picked out. */
+export function ReceiptMockup({ t, m }: Props) {
+  return (
+    <div
+      aria-hidden
+      className="relative flex h-[150px] w-[150px] flex-none items-center justify-center"
+    >
+      <span className="absolute top-0 left-0 size-5 rounded-tl-[10px] border-t-2 border-l-2 border-orchid" />
+      <span className="absolute top-0 right-0 size-5 rounded-tr-[10px] border-t-2 border-r-2 border-orchid" />
+      <span className="absolute bottom-0 left-0 size-5 rounded-bl-[10px] border-b-2 border-l-2 border-orchid" />
+      <span className="absolute right-0 bottom-0 size-5 rounded-br-[10px] border-r-2 border-b-2 border-orchid" />
+      <span className="flex w-[96px] -rotate-3 flex-col gap-1.5 rounded-t-[6px] bg-[#F1EEF8] px-2.5 pt-3 pb-3 text-card shadow-[0_14px_30px_rgba(0,0,0,.45)] [mask:conic-gradient(from_-45deg_at_bottom,#0000,#000_1deg_89deg,#0000_90deg)_50%/8px_100%]">
+        <span className="truncate text-[8.5px] font-medium">
+          {t.names.market}
+        </span>
+        <span className="h-1 w-[80%] rounded-full bg-card/15" />
+        <span className="h-1 w-[60%] rounded-full bg-card/15" />
+        <span className="h-1 w-[70%] rounded-full bg-card/15" />
+        <span className="mt-1 self-start rounded-[4px] bg-orchid/20 px-1 text-[10px] font-medium text-[#8A1F89] tabular-nums ring-1 ring-orchid">
+          {m.transactions[1].a}
+        </span>
       </span>
     </div>
   );

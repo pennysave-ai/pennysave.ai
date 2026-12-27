@@ -21,6 +21,7 @@ const it: Copy = {
     how: "Come funziona",
     meta: "Gratis per sempre · Nessun accesso alla banca · Solo per iPhone",
     paid: "Apple Pay · proprio ora",
+    now: "ora",
   },
   problem: {
     title: "Il giorno di paga è bellissimo. Il 24, meno.",

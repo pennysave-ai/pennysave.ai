@@ -23,6 +23,7 @@ const en = {
     how: "See how it works",
     meta: "Free plan forever · No bank login · iPhone only",
     paid: "Apple Pay · just now",
+    now: "now",
   },
   problem: {
     title: "Payday feels great. The 24th doesn’t.",

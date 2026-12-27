@@ -119,26 +119,47 @@
   }
 }
 
-/* Stakes list: after a switch the new side's lines arrive in reading order.
-   Reduced motion keeps the crossfade and drops the travel. */
-.stakes-in {
-  animation: stakes-in 0.32s cubic-bezier(0.16, 1, 0.3, 1)
-    calc(var(--i) * 45ms) both;
+/* Apple Pay arrives: after the dashboard settles, a Wallet banner drops in
+   over the phone and the new payment row lights up once. The banner ends out
+   of sight and is never shown with reduced motion; the row keeps its
+   highlight either way. */
+.pay-banner {
+  opacity: 0;
+  visibility: hidden;
 }
-@keyframes stakes-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+@media (prefers-reduced-motion: no-preference) {
+  .pay-banner {
+    visibility: visible;
+    animation: pay-banner 2.4s cubic-bezier(0.16, 1, 0.3, 1) 1.5s both;
+  }
+  .pay-row {
+    animation: pay-row 1.4s cubic-bezier(0.16, 1, 0.3, 1) 2.2s both;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .stakes-in {
-    animation-name: stakes-fade;
+@keyframes pay-banner {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.96);
+  }
+  18%,
+  72% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.98);
   }
 }
-@keyframes stakes-fade {
-  from {
-    opacity: 0;
+@keyframes pay-row {
+  0% {
+    box-shadow: 0 0 0 0 rgba(225, 85, 224, 0);
+  }
+  30% {
+    box-shadow: 0 0 0 6px rgba(225, 85, 224, 0.28);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(225, 85, 224, 0);
   }
 }
 

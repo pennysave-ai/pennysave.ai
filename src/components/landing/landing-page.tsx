@@ -13,12 +13,14 @@ import { mockData } from "./mock-data";
 import {
   AddMockup,
   PhoneMockup,
+  AutoImportMockup,
+  ReceiptMockup,
   SeeMockup,
   TogetherMockup,
   WidgetMockup,
 } from "./mockups";
 import { CommunitySection } from "./community";
-import { CheckIcon, ReceiptIcon } from "./icons";
+import { CheckIcon } from "./icons";
 import { SiteFooter, SiteHeader, StoreLink } from "./site-chrome";
 import {
   CARD,
@@ -128,6 +130,9 @@ export default function LandingPage({
                 <p className="relative max-w-[460px] text-[15px] leading-[1.7] text-pretty text-ink-muted">
                   {t.ways.autoP}
                 </p>
+                <div className="relative py-2">
+                  <AutoImportMockup t={t} m={m} />
+                </div>
                 <ol className="relative mt-auto flex flex-col gap-2.5">
                   {t.ways.steps.map((step, i) => (
                     <li
@@ -171,17 +176,7 @@ export default function LandingPage({
                     {t.ways.receiptP}
                   </p>
                 </div>
-                <div
-                  aria-hidden
-                  className="flex h-32 w-[150px] flex-none flex-col gap-[7px] rounded-[20px] border border-dashed border-orchid-mist/45 bg-midnight p-4"
-                >
-                  <ReceiptIcon className="text-orchid-mist" />
-                  <span className="h-1.5 w-[90%] rounded-full bg-white/14" />
-                  <span className="h-1.5 w-[60%] rounded-full bg-white/14" />
-                  <span className="mt-auto truncate text-xs text-orchid-mist">
-                    {t.names.market} · {m.transactions[1].a}
-                  </span>
-                </div>
+                <ReceiptMockup t={t} m={m} />
               </div>
             </div>
           </div>
@@ -224,8 +219,11 @@ export default function LandingPage({
                 </div>
               </div>
             </div>
-            <div className="flex flex-col items-center gap-3">
-              <SeeMockup t={t} m={m} />
+            <div className="relative flex flex-col items-center gap-4">
+              <div className="pointer-events-none absolute inset-[-20%] bg-[radial-gradient(50%_50%_at_50%_45%,rgba(174,102,232,.2),transparent_70%)]" />
+              <div className="relative sm:[zoom:1.35]">
+                <SeeMockup t={t} m={m} />
+              </div>
               <span className="text-xs text-ink-quiet">{t.month.example}</span>
             </div>
           </div>

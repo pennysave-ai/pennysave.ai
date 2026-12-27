@@ -21,6 +21,7 @@ const es: Copy = {
     how: "Cómo funciona",
     meta: "Gratis para siempre · Sin conectar tu banco · Solo para iPhone",
     paid: "Apple Pay · ahora mismo",
+    now: "ahora",
   },
   problem: {
     title: "El día de cobro sienta genial. El 24, no tanto.",
