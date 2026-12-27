@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import type { Copy } from "./i18n";
 import { dailyBars, type MockData } from "./mock-data";
 import { CheckIcon, ContactlessIcon } from "./icons";
+import appIcon from "@/app/public/screens/app-icon.webp";
 
 const APP_GRADIENT =
   "bg-[linear-gradient(163deg,#B838B4_0%,#A93FC6_44%,#8A4BD0_100%)]";
@@ -12,6 +13,35 @@ const BARS = dailyBars(1);
 const MINI_BARS = dailyBars(0.7);
 
 type Props = { t: Copy; m: MockData };
+
+type PayBannerProps = { title: string; body: string; now: string };
+
+/**
+ * The notification the app posts for an Apple Pay payment: app icon, signed
+ * amount and merchant, then "Logged as …" (WALLET_NOTIFY_LOGGED_AS in the app).
+ */
+function PayBanner({ title, body, now }: PayBannerProps) {
+  return (
+    <div className="pay-banner absolute inset-x-3 top-[58px] z-10 flex items-center gap-3 rounded-[24px] border border-white/14 bg-[rgba(27,27,51,.88)] px-3.5 py-3 shadow-[0_18px_40px_rgba(0,0,0,.45)] backdrop-blur-xl">
+      <Image
+        src={appIcon}
+        alt=""
+        width={40}
+        height={40}
+        className="size-10 flex-none rounded-[10px] ring-1 ring-white/12"
+      />
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="flex items-baseline gap-2">
+          <span className="min-w-0 flex-1 truncate text-[15px] font-medium">
+            {title}
+          </span>
+          <span className="flex-none text-[12px] text-ink-quiet">{now}</span>
+        </span>
+        <span className="truncate text-[14px] text-ink-label">{body}</span>
+      </span>
+    </div>
+  );
+}
 
 /** iPhone frame showing the app's monthly dashboard. */
 export function PhoneMockup({ t, m }: Props) {
@@ -129,20 +159,11 @@ export function PhoneMockup({ t, m }: Props) {
               </div>
             </div>
 
-            <div className="pay-banner absolute inset-x-3 top-[58px] z-10 flex items-center gap-3 rounded-[22px] border border-white/14 bg-[rgba(27,27,51,.86)] px-3.5 py-3 shadow-[0_18px_40px_rgba(0,0,0,.45)] backdrop-blur-xl">
-              <span className="flex size-[38px] flex-none items-center justify-center rounded-[10px] bg-white text-card">
-                <ContactlessIcon width={20} height={20} />
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-[13px] font-medium">PennySave</span>
-                <span className="truncate text-[12px] text-ink-label">
-                  {m.transactions[0].n} · {m.money.coffee} · {t.cat.eat}
-                </span>
-              </span>
-              <span className="self-start text-[11px] text-ink-quiet">
-                {t.hero.now}
-              </span>
-            </div>
+            <PayBanner
+              title={`−${m.money.coffee} · ${m.transactions[0].n}`}
+              body={t.hero.logged.replace("{category}", t.cat.eat)}
+              now={t.hero.now}
+            />
 
             <div className="dash-sheet absolute inset-x-0 top-[418px] bottom-0 flex flex-col overflow-hidden rounded-t-[32px] border-t border-white/14 bg-[#1B1B33] shadow-[0_-18px_44px_rgba(0,0,0,.45)]">
               <div className="flex justify-center pt-2.5 pb-1.5">
@@ -476,7 +497,7 @@ export function ScreenPhone({
   className = "",
 }: {
   src: StaticImageData;
-  banner?: { title: string; line: string; now: string };
+  banner?: PayBannerProps;
   priority?: boolean;
   className?: string;
 }) {
@@ -498,19 +519,9 @@ export function ScreenPhone({
           />
           <span className="absolute top-[9px] left-1/2 h-[29px] w-[98px] -translate-x-1/2 rounded-full bg-black" />
           {banner && (
-            <div className="pay-banner absolute inset-x-2.5 top-[46px] z-10 flex items-center gap-2.5 rounded-[20px] border border-white/14 bg-[rgba(27,27,51,.88)] px-3 py-2.5 shadow-[0_18px_40px_rgba(0,0,0,.45)] backdrop-blur-xl">
-              <span className="flex size-8 flex-none items-center justify-center rounded-[9px] bg-white text-card">
-                <ContactlessIcon width={17} height={17} />
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-[12px] font-medium">{banner.title}</span>
-                <span className="truncate text-[11px] text-ink-label">
-                  {banner.line}
-                </span>
-              </span>
-              <span className="self-start text-[10px] text-ink-quiet">
-                {banner.now}
-              </span>
+            // Same 393pt layer as the drawn phone, so the banner matches it.
+            <div className="absolute top-0 left-0 h-[852px] w-[393px] origin-top-left scale-[.7786]">
+              <PayBanner {...banner} />
             </div>
           )}
         </div>

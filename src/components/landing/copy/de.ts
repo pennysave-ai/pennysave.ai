@@ -22,6 +22,7 @@ const de: Copy = {
     meta: "Für immer kostenlos · Kein Bank-Login · Nur für iPhone",
     paid: "Apple Pay · gerade eben",
     now: "jetzt",
+    logged: "Eingetragen als {category}",
   },
   problem: {
     title: "Zahltag fühlt sich super an. Der 24. nicht.",

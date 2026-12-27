@@ -24,6 +24,7 @@ const en = {
     meta: "Free plan forever · No bank login · iPhone only",
     paid: "Apple Pay · just now",
     now: "now",
+    logged: "Logged as {category}",
   },
   problem: {
     title: "Payday feels great. The 24th doesn’t.",

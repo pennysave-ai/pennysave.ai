@@ -113,8 +113,8 @@ export default function LandingPage({
                 src={screenDashboard}
                 priority
                 banner={{
-                  title: "PennySave",
-                  line: "Blue Door Coffee · $4.80 · Coffee",
+                  title: "−$4.80 · Blue Door Coffee",
+                  body: t.hero.logged.replace("{category}", "Coffee"),
                   now: t.hero.now,
                 }}
               />

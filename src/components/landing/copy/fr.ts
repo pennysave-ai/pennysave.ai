@@ -22,6 +22,7 @@ const fr: Copy = {
     meta: "Gratuit pour toujours · Aucune connexion bancaire · iPhone uniquement",
     paid: "Apple Pay · à l’instant",
     now: "maintenant",
+    logged: "Enregistré en {category}",
   },
   problem: {
     title: "Le jour de paie, tout va bien. Le 24, beaucoup moins.",
