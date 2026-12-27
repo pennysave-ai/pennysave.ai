@@ -30,8 +30,9 @@ export function PhoneMockup({ t, m }: Props) {
             <div className="absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(120%_62%_at_88%_0%,rgba(225,85,224,.22),transparent_66%),linear-gradient(180deg,rgba(12,12,28,.14),rgba(12,12,28,.04)_58%)]" />
 
             <div className="relative flex flex-col">
-              <div className="flex h-[54px] items-end justify-center pb-1 text-[13px]">
-                9:41
+              {/* Dynamic Island, without a made-up clock */}
+              <div className="flex h-[54px] items-start justify-center pt-[11px]">
+                <span className="h-[37px] w-[126px] rounded-full bg-black" />
               </div>
 
               <div className="flex h-[54px] items-center gap-2.5 px-4 pb-3.5">

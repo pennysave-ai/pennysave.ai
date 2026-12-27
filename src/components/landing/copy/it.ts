@@ -85,7 +85,6 @@ const it: Copy = {
     ],
     premiumSub: `Provalo gratis per ${FREE_TRIAL_DAYS} giorni.`,
     premiumList: [
-      "Tutto quello del piano Gratis",
       "Lettura degli scontrini",
       "Conti e budget condivisi",
       "Report mensili generati dall’IA",

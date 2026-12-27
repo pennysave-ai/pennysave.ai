@@ -87,7 +87,6 @@ const en = {
     ],
     premiumSub: `Try it free for ${FREE_TRIAL_DAYS} days.`,
     premiumList: [
-      "Everything in Free",
       "Receipt recognition",
       "Shared accounts and budgets",
       "AI-generated monthly reports",

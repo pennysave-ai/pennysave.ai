@@ -85,7 +85,6 @@ const fr: Copy = {
     ],
     premiumSub: `Essayez-le gratuitement pendant ${FREE_TRIAL_DAYS} jours.`,
     premiumList: [
-      "Tout ce qu’offre Gratuit",
       "Lecture des tickets",
       "Comptes et budgets partagés",
       "Rapports mensuels par IA",

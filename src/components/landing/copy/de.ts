@@ -85,7 +85,6 @@ const de: Copy = {
     ],
     premiumSub: `${FREE_TRIAL_DAYS} Tage kostenlos testen.`,
     premiumList: [
-      "Alles aus Kostenlos",
       "Belege scannen",
       "Geteilte Konten und Budgets",
       "KI-Monatsberichte",
