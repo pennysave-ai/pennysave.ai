@@ -3,6 +3,13 @@ import { FREE_TRIAL_DAYS } from "./shared";
 
 /** Italian landing-page copy (mirrors ./en.ts). */
 const it: Copy = {
+  meta: {
+    title: "PennySave: gestione spese automatica con Apple Pay",
+    description:
+      "I pagamenti Apple Pay arrivano da soli nel tuo budget, senza accedere alla banca. Condividi i budget con il tuo partner. Inizia gratis su iPhone.",
+    imageAlt:
+      "PennySave su iPhone: un pagamento Apple Pay di $4.80 da Corner Café si registra da solo, accanto alla frase «Pay with Apple Pay. It’s already in your budget.»",
+  },
   nav: {
     how: "Come funziona",
     together: "In due",

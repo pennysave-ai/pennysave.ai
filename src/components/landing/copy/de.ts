@@ -3,6 +3,13 @@ import { FREE_TRIAL_DAYS } from "./shared";
 
 /** German landing-page copy (mirrors ./en.ts). */
 const de: Copy = {
+  meta: {
+    title: "PennySave: Haushaltsbuch, das Apple Pay selbst einträgt",
+    description:
+      "Apple-Pay-Zahlungen landen von selbst in deinem Haushaltsbuch, ganz ohne Bank-Login. Teile Budgets mit deinem Partner. Kostenlos starten auf dem iPhone.",
+    imageAlt:
+      "PennySave auf dem iPhone: Eine Apple-Pay-Zahlung von $4.80 bei Corner Café trägt sich selbst ein, daneben der Satz „Pay with Apple Pay. It’s already in your budget.“",
+  },
   nav: {
     how: "So funktioniert’s",
     together: "Gemeinsam",

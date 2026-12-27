@@ -3,6 +3,13 @@ import { FREE_TRIAL_DAYS } from "./shared";
 
 /** French landing-page copy (mirrors ./en.ts). */
 const fr: Copy = {
+  meta: {
+    title: "PennySave : le budget qui note vos paiements Apple Pay",
+    description:
+      "Vos paiements Apple Pay arrivent tout seuls dans votre budget, sans connexion bancaire. Partagez vos budgets à deux. Commencez gratuitement sur iPhone.",
+    imageAlt:
+      "PennySave sur iPhone : un paiement Apple Pay de $4.80 chez Corner Café s’enregistre tout seul, à côté de la phrase « Pay with Apple Pay. It’s already in your budget. »",
+  },
   nav: {
     how: "Comment ça marche",
     together: "À deux",

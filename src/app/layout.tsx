@@ -2,22 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
+// Defaults for every page; the landing page sets its own, in the visitor's
+// language, and other pages may override the title.
 export const metadata: Metadata = {
-  title: "PennySave.ai - Take control of your finances with ease",
+  metadataBase: new URL("https://pennysave.ai"),
+  title: "PennySave: the budget app that logs Apple Pay for you",
   description:
-    "How can I optimize my expences? Get personalized insights and recommendations to help you save money, reduce debt, and improve your financial health",
-  keywords: [
-    "money management tool",
-    "personal finance software",
-    "budget planner app",
-    "budget tracker",
-    "track expenses online",
-    "online money managers",
-    "personal accounting software",
-    "best budgeting tools",
-    "best personal finance software",
-    "personal budget software",
-  ],
+    "Apple Pay payments land in your budget on their own, with no bank login. Share budgets with your partner and see what’s left. Free to start on iPhone.",
   other: {
     "p:domain_verify": "c250db12fc0908e19c54b7465dc4de2a",
   },
