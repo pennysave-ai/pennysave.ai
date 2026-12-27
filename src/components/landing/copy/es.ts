@@ -4,105 +4,71 @@ import { FREE_TRIAL_DAYS } from "./shared";
 /** Spanish landing-page copy (mirrors ./en.ts). */
 const es: Copy = {
   nav: {
-    why: "Por qué",
     how: "Cómo funciona",
+    together: "En pareja",
     plans: "Planes",
-    getApp: "Descargar",
+    getApp: "Descargar la app",
     language: "Idioma",
     skip: "Saltar al contenido",
     opensStore: "(abre el App Store)",
   },
   hero: {
-    badge: "Presupuestos en iPhone, sin esfuerzo",
-    h1a: "Sabe a dónde va cada céntimo.",
-    h1b: "Sin hojas de cálculo.",
-    sub: "Añade un gasto en tres toques y ve todo tu mes de un vistazo: lo que entró, lo que salió y a dónde fue. El dinero deja de sentirse como deberes y empieza a sentirse como ganar.",
-    start: "Empieza gratis",
+    badge: "Tus pagos con Apple Pay, anotados solos",
+    h1a: "Paga con Apple Pay.",
+    h1b: "Ya está en tu presupuesto.",
+    sub: "Cada pago con Apple Pay llega solo a PennySave, sin conectar tu banco. Comparte el mes con tu pareja y sabe siempre cuánto te queda.",
+    start: "Descarga gratis",
     how: "Cómo funciona",
-    meta: "App para iPhone · Gratis para siempre · Sin conectar tu banco",
+    meta: "Gratis para siempre · Sin conectar tu banco · Solo para iPhone",
+    paid: "Apple Pay · ahora mismo",
   },
   problem: {
-    eyebrow: "¿TE SUENA?",
-    title: "El día de cobro es genial. El 24, no tanto.",
-    items: [
-      {
-        h: "El dinero simplemente… se va.",
-        p: "Cafés, suscripciones, una cena dividida entre cuatro. A fin de mes, sinceramente, no sabes a dónde fue.",
-      },
-      {
-        h: "Te sientes atrasado, y un poco culpable.",
-        p: "Cada app de presupuestos que probaste pedía una hora de escribir cada semana. Dejaste de abrirla y la preocupación volvió.",
-      },
-      {
-        h: "No debería ser tan difícil.",
-        p: "Cuidar tu dinero debería sentirse como un avance, no como un castigo. Mereces tener el control sin convertirte en contable.",
-      },
-    ],
+    title: "El día de cobro sienta genial. El 24, no tanto.",
+    body: "No se te da mal el dinero. Las otras apps pedían una hora de tecleo a la semana, así que dejaste de abrirlas. PennySave anota casi todo por ti, y el resto son tres toques.",
   },
-  guide: {
-    eyebrow: "NO ERES MALO CON EL DINERO",
-    title:
-      "Solo tenías las herramientas equivocadas. Nosotros creamos la correcta.",
-    body: "Creamos PennySave porque estábamos cansados de apps que nos hacían sentir peor. Así que quitamos el trabajo: un gasto son tres toques, y la imagen de tu mes siempre está a un vistazo.",
-    cards: [
-      [
-        "Presupuestos a tu ritmo",
-        "Un límite semanal, mensual o anual, total o por categoría, con lo que te queda siempre a la vista. Con Premium, un aviso antes de pasarte.",
-      ],
-      [
-        "Widgets",
-        "Tu mes y lo que queda en tus presupuestos, en la pantalla de inicio o de bloqueo, con un botón para añadir un gasto sin abrir la app.",
-      ],
-      [
-        "Lectura de tickets",
-        "Haz una foto: importe, tienda y categoría se rellenan solos.",
-      ],
-      [
-        "Informes mensuales con IA",
-        "Cada mes, un resumen claro de lo que cambió y a dónde fue tu dinero.",
-      ],
-      [
-        "Cuentas compartidas",
-        "Comparte con tu pareja o compañeros de piso, con total transparencia.",
-      ],
-      [
-        "Tu dinero, tu idioma",
-        "Euro, libra, dólar, dólar de Hong Kong, en inglés, alemán, francés, español o italiano.",
-      ],
+  ways: {
+    title: "Tres formas de añadir. Ninguna es deberes.",
+    autoTag: "0 toques · Gratis",
+    autoH: "Apple Pay, anotado solo",
+    autoP:
+      "Configúralo una vez en Atajos y cada pago con Apple Pay llega a la cuenta que elijas, con una categoría sacada de tus pagos anteriores. Los pagos hechos con el iPhone bloqueado aparecen en cuanto abres la app.",
+    steps: [
+      "Elige la cuenta a la que deben llegar",
+      "Guarda la automatización en Atajos",
+      "Paga con Apple Pay. Ya está.",
     ],
+    tapsTag: "3 toques · Gratis",
+    tapsH: "¿Efectivo o tarjeta? Tres toques.",
+    tapsP:
+      "Importe, categoría, guardar. O desde un widget de la pantalla de inicio, sin abrir la app.",
+    tapsAria: "Tres toques: importe, categoría, guardar",
+    receiptTag: "1 foto",
+    receiptH: "Haz una foto al ticket",
+    receiptP: "Importe, tienda y categoría se rellenan solos.",
   },
-  plan: {
-    eyebrow: "EL PLAN",
-    title: "Tres pasos hacia un mes más tranquilo",
-    step: "PASO",
-    s1h: "Añádelo en segundos",
-    s1p: "Escribe el importe, elige una categoría y listo: gratis, para siempre. O añádelo directamente desde un widget en tu pantalla de inicio. Con Premium, fotografía el ticket y se rellena solo.",
-    s2h: "Visualízalo",
-    s2p: "Tu mes en una imagen: gasto diario, lo que entró, lo que salió y lo que queda en cada presupuesto. Con Premium, la IA te escribe un informe al final de cada mes.",
-    aiLabel: "Informe IA · Premium",
-    taps: "Tres toques: importe, categoría, guardar",
+  together: {
+    title: "Un presupuesto, dos móviles.",
+    body: "Comparte una cuenta con tu pareja o con tus compañeros de piso. Todos ven cada pago y quién lo añadió, así que nadie tiene que volver a preguntar quién debe qué.",
+    list: [
+      "Presupuestos compartidos: semanales, mensuales, trimestrales o anuales",
+      "Cada pago muestra quién lo añadió",
+      "Invítalos con un código",
+    ],
+    premium: "Las cuentas compartidas son parte de Premium",
+    sharedWith: "Compartida con Anna",
+    left: "de",
+  },
+  month: {
+    title: "Todo tu mes, de un vistazo.",
+    body: "Lo que entró, lo que salió y lo que queda en cada presupuesto. También en la pantalla de bloqueo.",
+    aiLabel: "Informe mensual con IA",
     aiText:
       "Comer fuera sube un 18 % respecto a agosto, sobre todo los fines de semana. La compra se mantiene estable.",
-    s3h: "Compártelo",
-    s3p: "Comparte una cuenta con tu pareja o compañeros de piso: todos ven cada pago y quién lo añadió.",
-  },
-  stakes: {
-    eyebrow: "EL PRÓXIMO MES",
-    title: "Dos maneras de que salga",
-    without: "Sin un plan",
-    with: "Con PennySave",
-    bad: [
-      "Llega el día de cobro y el 20 ya no queda nada.",
-      "Suscripciones olvidadas se renuevan en silencio.",
-      "Incómodas charlas de «¿quién debe qué?» tras cada cuenta compartida.",
-      "Esa preocupación de fondo cada vez que pagas con tarjeta.",
-    ],
-    good: [
-      "Sabes exactamente a dónde fue el dinero este mes, y lo que te queda del presupuesto.",
-      "Las suscripciones ya no te pillan por sorpresa: están ahí, en tu mes.",
-      "Los gastos compartidos los ve todo el mundo, sin perseguir a nadie.",
-      "El dinero se siente como un avance. Empiezas a ahorrar a propósito.",
-    ],
+    example: "Informe de ejemplo",
+    widgetsH: "Widgets",
+    widgetsP:
+      "Tu mes, lo que queda en tus presupuestos y un botón para añadir rápido en la pantalla de inicio y de bloqueo.",
+    widgetLeft: "quedan",
   },
   pricing: {
     eyebrow: "PLANES",
@@ -110,6 +76,7 @@ const es: Copy = {
     free: "Gratis",
     freeSub: "Para siempre. Sin tarjeta.",
     freeList: [
+      "Importación automática de Apple Pay",
       "Transacciones ilimitadas",
       "Cuentas y categorías",
       "Panel mensual: gastado, entradas, salidas, neto",
@@ -120,7 +87,7 @@ const es: Copy = {
     premiumList: [
       "Todo lo del plan Gratis",
       "Lectura de tickets",
-      "Cuentas compartidas",
+      "Cuentas y presupuestos compartidos",
       "Informes mensuales con IA",
       "Avisos de presupuesto antes de pasarte",
     ],
@@ -134,20 +101,12 @@ const es: Copy = {
     badge: `${FREE_TRIAL_DAYS} días gratis`,
   },
   road: {
-    eyebrow: "PRÓXIMAMENTE",
-    title: "Lo que viene",
-    sub: "PennySave sigue creciendo. Esto es lo que estamos construyendo.",
-    soon: "Muy pronto",
+    soon: "Próximamente",
     items: [
-      {
-        h: "Habla con Siri",
-        p: "Un asistente con IA al que preguntar por tus presupuestos y gastos, directamente con Siri.",
-      },
-      {
-        h: "Vincular tarjeta bancaria",
-        p: "Pagos importados automáticamente con Apple FinanceKit. Premium, solo en EE. UU.",
-      },
+      "Habla con Siri sobre tus presupuestos",
+      "Vincular tarjetas bancarias (EE. UU.)",
     ],
+    ask: "¿Echas algo en falta? Dinos qué construir",
   },
   community: {
     eyebrow: "AYÚDANOS A MEJORAR",
@@ -170,7 +129,7 @@ const es: Copy = {
   },
   final: {
     title: "De «¿a dónde se fue?» a «lo tengo controlado».",
-    body: "Tu primer mes tranquilo empieza con una descarga. Añadir un gasto: tres toques.",
+    body: "Tu primer mes tranquilo empieza con una descarga. Tu próximo pago con Apple Pay ya está contado.",
     cta: "Consigue PennySave, es gratis",
   },
   foot: { terms: "Términos", privacy: "Privacidad", support: "Soporte" },

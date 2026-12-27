@@ -1,9 +1,10 @@
 import type { Copy } from "./i18n";
 import { dailyBars, type MockData } from "./mock-data";
-import { CheckIcon } from "./icons";
+import { CheckIcon, ContactlessIcon } from "./icons";
 
 const APP_GRADIENT =
   "bg-[linear-gradient(163deg,#B838B4_0%,#A93FC6_44%,#8A4BD0_100%)]";
+const CARD_SURFACE = "border border-card-edge bg-card";
 const glassPill = "rounded-full border border-white/48 bg-[rgba(12,12,28,.22)]";
 
 const BARS = dailyBars(1);
@@ -144,7 +145,11 @@ export function PhoneMockup({ t, m }: Props) {
               {m.transactions.map((r) => (
                 <div
                   key={r.n}
-                  className="mx-2 flex items-center gap-3 px-2.5 py-[9px]"
+                  className={`mx-2 flex items-center gap-3 px-2.5 py-[9px] ${
+                    r.applePay
+                      ? "rounded-[16px] border border-orchid-mist/35 bg-orchid/12"
+                      : ""
+                  }`}
                 >
                   <span className="relative flex size-[42px] flex-none items-center justify-center rounded-[14px] border border-white/12 bg-white/7 text-[17px]">
                     {r.e}
@@ -156,8 +161,15 @@ export function PhoneMockup({ t, m }: Props) {
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
                     <span className="truncate text-[13.5px]">{r.n}</span>
-                    <span className="truncate text-[11px] text-[#7E7E8F]">
-                      {r.c}
+                    <span className="flex min-w-0 items-center gap-1 truncate text-[11px] text-[#7E7E8F]">
+                      {r.applePay && (
+                        <ContactlessIcon
+                          width={11}
+                          height={11}
+                          className="flex-none text-mint"
+                        />
+                      )}
+                      {r.applePay ? t.hero.paid : r.c}
                     </span>
                   </span>
                   <span className="flex flex-col items-end gap-[3px]">
@@ -213,7 +225,7 @@ export function AddMockup({ t, m }: Props) {
   return (
     <div
       role="img"
-      aria-label={t.plan.taps}
+      aria-label={t.ways.tapsAria}
       className="flex w-[230px] flex-col gap-2 rounded-[20px] border border-white/14 bg-[#1B1B33] p-3.5"
     >
       <div className="flex items-center gap-1">
@@ -274,63 +286,101 @@ export function SeeMockup({ t, m }: Props) {
       </div>
       <div className="flex flex-col gap-1 rounded-[14px] border border-[rgba(240,168,239,.45)] bg-[#1B1B33] px-3 py-[9px] shadow-[0_12px_30px_rgba(0,0,0,.45)]">
         <span className="flex items-center gap-1.5 text-[10px] font-medium text-orchid-mist">
-          ✦ {t.plan.aiLabel}
+          ✦ {t.month.aiLabel} · Premium
         </span>
         <span className="text-[10.5px] leading-normal text-pretty text-ink-label">
-          {t.plan.aiText}
+          {t.month.aiText}
         </span>
       </div>
     </div>
   );
 }
 
-const MEMBERS = [
-  { i: "AK", bg: "bg-rose" },
-  { i: "LP", bg: "bg-orchid" },
-  { i: "ME", bg: "bg-violet" },
-];
-
-/** Step 3: shared account with members. */
-export function ShareMockup({ t, m }: Props) {
+/** A shared account: the budget both people fill, and who added each payment. */
+export function TogetherMockup({ t, m }: Props) {
   return (
     <div
       aria-hidden
-      className="flex w-[250px] flex-col gap-2.5 rounded-[20px] border border-white/14 bg-[#1B1B33] p-3.5"
+      className={`flex w-full max-w-[460px] flex-col gap-5 rounded-[32px] p-[30px] shadow-[0_40px_90px_rgba(0,0,0,.45)] ${CARD_SURFACE}`}
     >
-      <div className="flex items-center gap-2.5">
-        <span className="size-2 rounded-full bg-rose" />
-        <span className="flex-1 text-[13px]">{t.cat.family}</span>
-        <span className="flex pl-1.5">
-          {MEMBERS.map((p) => (
-            <span
-              key={p.i}
-              className={`-ml-1.5 flex size-6 items-center justify-center rounded-full border-2 border-[#1B1B33] text-[8.5px] text-card ${p.bg}`}
-            >
-              {p.i}
-            </span>
-          ))}
+      <div className="flex items-center gap-3">
+        <span className="flex">
+          <span className="flex size-9 items-center justify-center rounded-full border-2 border-card bg-rose text-sm font-medium text-card">
+            A
+          </span>
+          <span className="-ml-2.5 flex size-9 items-center justify-center rounded-full border-2 border-card bg-violet text-sm font-medium text-card">
+            M
+          </span>
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col text-[15px]">
+          {t.cat.family}
+          <span className="text-xs text-ink-quiet">
+            {t.together.sharedWith}
+          </span>
         </span>
       </div>
-      {m.shared.map((s) => (
-        <div key={s.n} className="flex items-center gap-2.5">
-          <span className="relative flex size-8 flex-none items-center justify-center rounded-[11px] border border-white/12 bg-white/7 text-[13px]">
-            {s.e}
-            <span
-              className="absolute -right-1 -bottom-1 flex size-4 items-center justify-center rounded-full border-2 border-[#1B1B33] text-[6px] font-medium text-card"
-              style={{ background: s.bg }}
-            >
-              {s.i}
-            </span>
-          </span>
-          <span className="flex min-w-0 flex-1 flex-col gap-px">
-            <span className="truncate text-[11.5px]">{s.n}</span>
-            <span className="text-[9.5px] text-[#7E7E8F]">{s.by}</span>
-          </span>
-          <span className="text-[11.5px] font-medium whitespace-nowrap">
-            {s.a}
+      <div className="flex flex-col gap-2.5">
+        <div className="flex flex-wrap justify-between gap-2 text-sm">
+          <span>{t.cat.groc}</span>
+          <span className="text-ink-lead tabular-nums">
+            {m.money.budgetLeft} {t.together.left} {m.money.budget}
           </span>
         </div>
-      ))}
+        <div className="flex h-2.5 overflow-hidden rounded-full bg-white/8">
+          <span className="w-[38%] bg-rose" />
+          <span className="w-[26%] bg-violet" />
+        </div>
+      </div>
+      <div className="flex flex-col">
+        {m.shared.map((s) => (
+          <div
+            key={s.n}
+            className="flex items-center gap-3 border-t border-white/6 py-3"
+          >
+            <span
+              className="flex size-[26px] flex-none items-center justify-center rounded-full text-[10px] font-medium text-card"
+              style={{ background: s.bg }}
+            >
+              {s.i.slice(0, 1)}
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col text-sm">
+              <span className="truncate">{s.n}</span>
+              <span className="flex items-center gap-1 text-[11.5px] text-ink-quiet">
+                {s.applePay && (
+                  <ContactlessIcon
+                    width={11}
+                    height={11}
+                    className="flex-none text-mint"
+                  />
+                )}
+                {s.by}
+              </span>
+            </span>
+            <span className="text-sm whitespace-nowrap tabular-nums">
+              {s.a}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** A Home Screen widget: what's left in one budget. */
+export function WidgetMockup({ t, m }: Props) {
+  return (
+    <div
+      aria-hidden
+      className={`flex size-[140px] flex-none flex-col gap-1 rounded-[30px] p-4 ${APP_GRADIENT}`}
+    >
+      <span className="text-[11px] opacity-90">{t.cat.groc}</span>
+      <span className="text-[26px] leading-none font-medium tracking-[-.02em] tabular-nums">
+        {m.money.budgetLeft}
+      </span>
+      <span className="text-[11px] opacity-90">{t.month.widgetLeft}</span>
+      <span className="mt-auto h-1.5 overflow-hidden rounded-full bg-white/25">
+        <span className="block h-full w-[64%] bg-white" />
+      </span>
     </div>
   );
 }

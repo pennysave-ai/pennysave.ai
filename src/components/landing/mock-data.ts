@@ -44,6 +44,10 @@ export function mockData(lang: Lang, t: Copy, currency: string) {
       net: money(1212.6, true),
       today: money(38.3),
       coffee: money(4.1),
+      budget: money(420),
+      budgetLeft: money(152),
+      anna: money(160),
+      you: money(108),
     },
     keys: [
       "1",
@@ -68,6 +72,7 @@ export function mockData(lang: Lang, t: Copy, currency: string) {
         income: false,
         time: "09:12",
         other: false,
+        applePay: true,
       },
       {
         e: "🛒",
@@ -77,6 +82,7 @@ export function mockData(lang: Lang, t: Copy, currency: string) {
         income: false,
         time: "08:40",
         other: false,
+        applePay: false,
       },
       {
         e: "🍝",
@@ -86,6 +92,7 @@ export function mockData(lang: Lang, t: Copy, currency: string) {
         income: false,
         time: t.ph.yesterday,
         other: true,
+        applePay: false,
       },
       {
         e: "💼",
@@ -95,6 +102,7 @@ export function mockData(lang: Lang, t: Copy, currency: string) {
         income: true,
         time: "1.9.",
         other: false,
+        applePay: false,
       },
       {
         e: "🚆",
@@ -104,6 +112,7 @@ export function mockData(lang: Lang, t: Copy, currency: string) {
         income: false,
         time: "1.9.",
         other: false,
+        applePay: false,
       },
     ],
     shared: [
@@ -114,6 +123,7 @@ export function mockData(lang: Lang, t: Copy, currency: string) {
         i: "AK",
         bg: "#E4829B",
         a: money(26.5),
+        applePay: false,
       },
       {
         e: "🛒",
@@ -122,6 +132,16 @@ export function mockData(lang: Lang, t: Copy, currency: string) {
         i: "LP",
         bg: "#E155E0",
         a: money(62.8),
+        applePay: false,
+      },
+      {
+        e: "☕",
+        n: n.cafe,
+        by: `${t.ph.by} Anna`,
+        i: "AK",
+        bg: "#E4829B",
+        a: money(4.1),
+        applePay: true,
       },
     ],
   };
