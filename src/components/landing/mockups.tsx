@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from "next/image";
 import type { Copy } from "./i18n";
 import { dailyBars, type MockData } from "./mock-data";
 import { CheckIcon, ContactlessIcon } from "./icons";
@@ -459,6 +460,61 @@ export function ReceiptMockup({ t, m }: Props) {
           {m.transactions[1].a}
         </span>
       </span>
+    </div>
+  );
+}
+
+/**
+ * A real app screen (rendered by the iOS app itself, sample data) in the same
+ * iPhone frame as the drawn dashboard. `banner` replays the Apple Pay
+ * notification over it on load, as the drawn phone does.
+ */
+export function ScreenPhone({
+  src,
+  banner,
+  priority = false,
+  className = "",
+}: {
+  src: StaticImageData;
+  banner?: { title: string; line: string; now: string };
+  priority?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      aria-hidden
+      className={`relative flex justify-center py-2.5 max-[400px]:[zoom:.85] ${className}`}
+    >
+      <div className="dash-frame relative h-[686px] w-[328px] flex-none rounded-[54px] border border-[#3A3A5C] bg-[#26264A] p-[11px] shadow-[0_40px_90px_rgba(0,0,0,.6)]">
+        <div className="relative h-[664px] w-[306px] overflow-hidden rounded-[44px] bg-card">
+          <Image
+            src={src}
+            alt=""
+            width={306}
+            height={665}
+            sizes="306px"
+            priority={priority}
+            className="block h-full w-full object-cover object-top"
+          />
+          <span className="absolute top-[9px] left-1/2 h-[29px] w-[98px] -translate-x-1/2 rounded-full bg-black" />
+          {banner && (
+            <div className="pay-banner absolute inset-x-2.5 top-[46px] z-10 flex items-center gap-2.5 rounded-[20px] border border-white/14 bg-[rgba(27,27,51,.88)] px-3 py-2.5 shadow-[0_18px_40px_rgba(0,0,0,.45)] backdrop-blur-xl">
+              <span className="flex size-8 flex-none items-center justify-center rounded-[9px] bg-white text-card">
+                <ContactlessIcon width={17} height={17} />
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="text-[12px] font-medium">{banner.title}</span>
+                <span className="truncate text-[11px] text-ink-label">
+                  {banner.line}
+                </span>
+              </span>
+              <span className="self-start text-[10px] text-ink-quiet">
+                {banner.now}
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

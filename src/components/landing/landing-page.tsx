@@ -1,5 +1,8 @@
 import Image from "next/image";
 import logo from "@/app/public/pennysave_logo.png";
+import screenBudgets from "@/app/public/screens/budgets.webp";
+import screenDashboard from "@/app/public/screens/dashboard-apple-pay.webp";
+import screenReport from "@/app/public/screens/report.webp";
 import type { StorePrices } from "@/lib/appStorePrice";
 import {
   LOCALE,
@@ -15,6 +18,7 @@ import {
   PhoneMockup,
   AutoImportMockup,
   ReceiptMockup,
+  ScreenPhone,
   SeeMockup,
   TogetherMockup,
   WidgetMockup,
@@ -61,6 +65,10 @@ export default function LandingPage({
   const periodLabel = premiumPrice && PRICE_PERIOD[lang][premiumPrice.period];
   const currency = premiumPrice?.currency ?? (lang === "en" ? "USD" : "EUR");
   const m = mockData(lang, t, currency);
+  // The real app screens are rendered in English with US dollars, so only
+  // English visitors see them; every other language keeps the drawn,
+  // translated phone.
+  const realScreens = lang === "en";
 
   return (
     // The content carries its language from the server; the switcher keeps
@@ -100,7 +108,19 @@ export default function LandingPage({
               </div>
               <span className="text-[13px] text-ink-quiet">{t.hero.meta}</span>
             </div>
-            <PhoneMockup t={t} m={m} />
+            {realScreens ? (
+              <ScreenPhone
+                src={screenDashboard}
+                priority
+                banner={{
+                  title: "PennySave",
+                  line: "Blue Door Coffee · $4.80 · Coffee",
+                  now: t.hero.now,
+                }}
+              />
+            ) : (
+              <PhoneMockup t={t} m={m} />
+            )}
           </div>
         </section>
 
@@ -188,7 +208,11 @@ export default function LandingPage({
           className="scroll-mt-16 border-t border-white/6 bg-night px-6 py-[104px]"
         >
           <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] items-center gap-14">
-            <TogetherMockup t={t} m={m} />
+            {realScreens ? (
+              <ScreenPhone src={screenBudgets} />
+            ) : (
+              <TogetherMockup t={t} m={m} />
+            )}
             <div className="flex flex-col gap-[22px]">
               <h2 className={H2}>{t.together.title}</h2>
               <p className={`max-w-[520px] ${LEAD}`}>{t.together.body}</p>
@@ -221,9 +245,13 @@ export default function LandingPage({
             </div>
             <div className="relative flex flex-col items-center gap-4">
               <div className="pointer-events-none absolute inset-[-20%] bg-[radial-gradient(50%_50%_at_50%_45%,rgba(174,102,232,.2),transparent_70%)]" />
-              <div className="relative sm:[zoom:1.35]">
-                <SeeMockup t={t} m={m} />
-              </div>
+              {realScreens ? (
+                <ScreenPhone src={screenReport} className="relative" />
+              ) : (
+                <div className="relative sm:[zoom:1.35]">
+                  <SeeMockup t={t} m={m} />
+                </div>
+              )}
               <span className="text-xs text-ink-quiet">{t.month.example}</span>
             </div>
           </div>
