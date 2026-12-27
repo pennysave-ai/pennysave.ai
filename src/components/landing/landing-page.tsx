@@ -1,8 +1,5 @@
 import Image from "next/image";
 import logo from "@/app/public/pennysave_logo.png";
-import screenBudgets from "@/app/public/screens/budgets.webp";
-import screenDashboard from "@/app/public/screens/dashboard-apple-pay.webp";
-import screenReport from "@/app/public/screens/report.webp";
 import type { StorePrices } from "@/lib/appStorePrice";
 import {
   LOCALE,
@@ -15,14 +12,12 @@ import {
 import { mockData } from "./mock-data";
 import {
   AddMockup,
-  PhoneMockup,
   AutoImportMockup,
   ReceiptMockup,
   ScreenPhone,
-  SeeMockup,
-  TogetherMockup,
   WidgetMockup,
 } from "./mockups";
+import { SCREENS } from "./screens";
 import { CommunitySection } from "./community";
 import { CheckIcon } from "./icons";
 import { SiteFooter, SiteHeader, StoreLink } from "./site-chrome";
@@ -65,10 +60,14 @@ export default function LandingPage({
   const periodLabel = premiumPrice && PRICE_PERIOD[lang][premiumPrice.period];
   const currency = premiumPrice?.currency ?? (lang === "en" ? "USD" : "EUR");
   const m = mockData(lang, t, currency);
-  // The real app screens are rendered in English with US dollars, so only
-  // English visitors see them; every other language keeps the drawn,
-  // translated phone.
-  const realScreens = lang === "en";
+  const screens = SCREENS[lang];
+  // The dashboard screen shows US dollars in English and euros otherwise, so
+  // the Apple Pay banner over it does too, whatever the visitor's currency.
+  const coffee = new Intl.NumberFormat(LOCALE[lang], {
+    style: "currency",
+    currency: lang === "en" ? "USD" : "EUR",
+    currencyDisplay: "narrowSymbol",
+  }).format(4.8);
 
   return (
     // The content carries its language from the server; the switcher keeps
@@ -108,19 +107,15 @@ export default function LandingPage({
               </div>
               <span className="text-[13px] text-ink-quiet">{t.hero.meta}</span>
             </div>
-            {realScreens ? (
-              <ScreenPhone
-                src={screenDashboard}
-                priority
-                banner={{
-                  title: "−$4.80 · Blue Door Coffee",
-                  body: t.hero.logged.replace("{category}", t.cat.eat),
-                  now: t.hero.now,
-                }}
-              />
-            ) : (
-              <PhoneMockup t={t} m={m} />
-            )}
+            <ScreenPhone
+              src={screens.dashboard}
+              priority
+              banner={{
+                title: `−${coffee} · ${t.names.cafe}`,
+                body: t.hero.logged.replace("{category}", t.cat.eat),
+                now: t.hero.now,
+              }}
+            />
           </div>
         </section>
 
@@ -208,11 +203,7 @@ export default function LandingPage({
           className="scroll-mt-16 border-t border-white/6 bg-night px-6 py-[104px]"
         >
           <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] items-center gap-14">
-            {realScreens ? (
-              <ScreenPhone src={screenBudgets} />
-            ) : (
-              <TogetherMockup t={t} m={m} />
-            )}
+            <ScreenPhone src={screens.budgets} />
             <div className="flex flex-col gap-[22px]">
               <h2 className={H2}>{t.together.title}</h2>
               <p className={`max-w-[520px] ${LEAD}`}>{t.together.body}</p>
@@ -245,13 +236,7 @@ export default function LandingPage({
             </div>
             <div className="relative flex flex-col items-center gap-4">
               <div className="pointer-events-none absolute inset-[-20%] bg-[radial-gradient(50%_50%_at_50%_45%,rgba(174,102,232,.2),transparent_70%)]" />
-              {realScreens ? (
-                <ScreenPhone src={screenReport} className="relative" />
-              ) : (
-                <div className="relative sm:[zoom:1.35]">
-                  <SeeMockup t={t} m={m} />
-                </div>
-              )}
+              <ScreenPhone src={screens.report} className="relative" />
               <span className="text-xs text-ink-quiet">{t.month.example}</span>
             </div>
           </div>
