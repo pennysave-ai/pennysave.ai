@@ -6,8 +6,8 @@ import { FREE_TRIAL_DAYS } from "./shared";
  */
 const en = {
   nav: {
-    why: "Why",
     how: "How it works",
+    together: "Together",
     plans: "Plans",
     getApp: "Get the app",
     language: "Language",
@@ -15,95 +15,58 @@ const en = {
     opensStore: "(opens the App Store)",
   },
   hero: {
-    badge: "Budgeting for iPhone, made effortless",
-    h1a: "Know where every penny goes.",
-    h1b: "Without the spreadsheet.",
-    sub: "Add a payment in three taps and see your whole month at a glance: what came in, what went out, and where it all went. Money stops feeling like homework and starts feeling like winning.",
-    start: "Start free",
+    badge: "Apple Pay payments, logged by themselves",
+    h1a: "Pay with Apple Pay.",
+    h1b: "It’s already in your budget.",
+    sub: "Every Apple Pay payment lands in PennySave on its own, with no bank login. Share the month with your partner and always know what’s left.",
+    start: "Download free",
     how: "See how it works",
-    meta: "iPhone app · Free plan forever · No bank login needed",
+    meta: "Free plan forever · No bank login · iPhone only",
+    now: "now",
+    logged: "Logged as {category}",
   },
   problem: {
-    eyebrow: "SOUND FAMILIAR?",
     title: "Payday feels great. The 24th doesn’t.",
-    items: [
-      {
-        h: "The money just… goes.",
-        p: "Coffees, subscriptions, a dinner split four ways. By the end of the month you honestly can’t say where it went.",
-      },
-      {
-        h: "You feel behind — and a bit guilty.",
-        p: "Every budgeting app you tried wanted an hour of typing each week. You stopped opening it, and the worry came back.",
-      },
-      {
-        h: "It shouldn’t be this hard.",
-        p: "Looking after your money should feel like progress, not punishment. You deserve to feel in control without becoming an accountant.",
-      },
-    ],
+    body: "You’re not bad with money. The other apps wanted an hour of typing a week, so you stopped opening them. PennySave writes most of it down for you, and the rest takes three taps.",
   },
-  guide: {
-    eyebrow: "YOU’RE NOT BAD WITH MONEY",
-    title: "You just had the wrong tools. We built the right one.",
-    body: "We made PennySave because we were tired of apps that made us feel worse. So we took the work out: a payment takes three taps, and the picture of your month is always one glance away.",
-    cards: [
-      [
-        "Budgets that keep up",
-        "A weekly, monthly or yearly limit, overall or per category, with what’s left always in view. On Premium, an alert before you go over.",
-      ],
-      [
-        "Widgets",
-        "Your month and what’s left in your budgets on the Home Screen or Lock Screen, plus a button to add a payment without opening the app.",
-      ],
-      [
-        "Receipt recognition",
-        "Snap a photo — amount, shop and category fill themselves in.",
-      ],
-      [
-        "AI monthly reports",
-        "Every month, a plain-language summary of what changed and where your money went.",
-      ],
-      [
-        "Shared accounts",
-        "Share with a partner or flatmates, fully in the open.",
-      ],
-      [
-        "Your money, your language",
-        "Euro, pound, dollar, HK dollar — in English, German, French, Spanish or Italian.",
-      ],
+  ways: {
+    title: "Three ways in. None of them homework.",
+    autoTag: "0 taps · Free",
+    autoH: "Apple Pay, logged by itself",
+    autoP:
+      "Set it up once in Shortcuts and every Apple Pay payment arrives in the account you pick, with a category from your past payments. Payments made while your phone is locked show up the next time you open it.",
+    steps: [
+      "Pick the account it should land in",
+      "Save the automation in Shortcuts",
+      "Pay with Apple Pay. That’s it.",
     ],
+    tapsTag: "3 taps · Free",
+    tapsH: "Cash or card? Three taps.",
+    tapsP:
+      "Amount, category, save. Or add it from a Home Screen widget without opening the app.",
+    tapsAria: "Three taps: amount, category, save",
+    receiptTag: "1 photo",
+    receiptH: "Snap the receipt",
+    receiptP: "Amount, shop and category fill themselves in.",
   },
-  plan: {
-    eyebrow: "THE PLAN",
-    title: "Three steps to a calmer month",
-    step: "STEP",
-    s1h: "Add it in seconds",
-    s1p: "Type the amount, pick a category, done — free, forever. Or add it straight from a widget on your Home Screen. On Premium, snap the receipt and it fills itself in.",
-    s2h: "See it",
-    s2p: "Your month in one picture: daily spending, what came in, what went out, and what’s left in each budget. On Premium, AI writes you a report at the end of every month.",
-    aiLabel: "AI report · Premium",
-    taps: "Three taps: amount, category, save",
-    aiText:
-      "Eating out is up 18% on August — mostly weekends. Groceries held steady.",
-    s3h: "Share it",
-    s3p: "Share an account with your partner or flatmates — everyone sees every payment, and who added it.",
+  together: {
+    title: "One budget, both phones.",
+    body: "Share an account with your partner or flatmates. Everyone sees every payment and who added it, so nobody has to ask “who owes what?” again.",
+    list: [
+      "Shared budgets: weekly, monthly, quarterly or yearly",
+      "Every payment shows who added it",
+      "Invite them with a code",
+    ],
+    premium: "Shared accounts are part of Premium",
   },
-  stakes: {
-    eyebrow: "NEXT MONTH",
-    title: "Two ways it can go",
-    without: "Without a plan",
-    with: "With PennySave",
-    bad: [
-      "Payday hits and the money is gone by the 20th.",
-      "Surprise subscriptions keep quietly renewing.",
-      "Awkward “who owes what?” chats after every shared bill.",
-      "That low-level worry every time you tap your card.",
-    ],
-    good: [
-      "You know exactly where this month’s money went — and what’s left in your budget.",
-      "Subscriptions stop sneaking up on you — they’re right there in your month.",
-      "Shared costs are visible to everyone, no chasing.",
-      "Money feels like progress. You start saving on purpose.",
-    ],
+  month: {
+    title: "Your whole month, one glance away.",
+    body: "What came in, what went out, and what’s left in each budget. On your Lock Screen too.",
+    example: "Example report",
+    widgetsH: "Widgets",
+    widgetsP:
+      "Your month, what’s left in your budgets and a quick-add button on the Home Screen and Lock Screen.",
+    widgetLeft: "left",
   },
   pricing: {
     eyebrow: "PLANS",
@@ -111,6 +74,7 @@ const en = {
     free: "Free",
     freeSub: "Forever. No card needed.",
     freeList: [
+      "Apple Pay auto-import",
       "Unlimited transactions",
       "Accounts & categories",
       "Monthly dashboard: spent, in, out, net",
@@ -119,9 +83,8 @@ const en = {
     ],
     premiumSub: `Try it free for ${FREE_TRIAL_DAYS} days.`,
     premiumList: [
-      "Everything in Free",
       "Receipt recognition",
-      "Shared accounts",
+      "Shared accounts and budgets",
       "AI-generated monthly reports",
       "Budget alerts before you go over",
     ],
@@ -135,20 +98,9 @@ const en = {
     badge: `${FREE_TRIAL_DAYS} days free`,
   },
   road: {
-    eyebrow: "ON THE ROADMAP",
-    title: "What’s coming next",
-    sub: "PennySave keeps growing. Here’s what we’re building now.",
     soon: "Coming soon",
-    items: [
-      {
-        h: "Talk to Siri",
-        p: "An AI assistant you can ask about your budgets and spending, right through Siri.",
-      },
-      {
-        h: "Bank card linking",
-        p: "Payments imported automatically through Apple FinanceKit. Premium, US only.",
-      },
-    ],
+    items: ["Talk to Siri about your budgets", "Bank card linking (US)"],
+    ask: "Missing something? Tell us what to build",
   },
   community: {
     eyebrow: "HELP SHAPE IT",
@@ -171,43 +123,20 @@ const en = {
   },
   final: {
     title: "From “where did it go?” to “I’ve got this.”",
-    body: "Your first calm month starts with one download. Adding a payment takes three taps.",
+    body: "Your first calm month starts with one download. The next Apple Pay payment is already counted.",
     cta: "Get PennySave — it’s free",
   },
   foot: { terms: "Terms", privacy: "Privacy", support: "Support" },
   ph: {
     save: "Save",
-    all: "All accounts",
-    meta: "3 accounts · USD",
-    month: "September",
-    spent: "SPENT",
-    partial: "1–24 Sep",
-    daily: "Daily · today dashed, still counting",
-    payments: "46 payments",
-    in: "IN",
-    out: "OUT",
-    net: "NET",
-    tx: "TRANSACTIONS",
-    hold: "hold a row to edit",
-    today: "Today",
-    yesterday: "Yesterday",
-    by: "Added by",
   },
   cat: {
     eat: "Eating out",
     groc: "Groceries",
-    income: "Income",
-    transport: "Transport",
-    everyday: "Everyday",
-    family: "Family",
   },
   names: {
     cafe: "Corner Café",
     market: "Fresh Market",
-    dinner: "Dinner with Lena",
-    salary: "Salary",
-    metro: "Metro pass",
-    shop: "Weekly shop",
   },
 };
 

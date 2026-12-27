@@ -119,8 +119,8 @@ export function SiteHeader({
           <nav className="hidden flex-1 flex-wrap gap-[26px] text-sm lg:flex">
             {(
               [
-                ["#problem", t.nav.why],
-                ["#plan", t.nav.how],
+                ["#how", t.nav.how],
+                ["#together", t.nav.together],
                 ["#pricing", t.nav.plans],
               ] as const
             ).map(([hash, label]) => (

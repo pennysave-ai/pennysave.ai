@@ -4,8 +4,8 @@ import { FREE_TRIAL_DAYS } from "./shared";
 /** German landing-page copy (mirrors ./en.ts). */
 const de: Copy = {
   nav: {
-    why: "Warum",
     how: "So funktioniert’s",
+    together: "Gemeinsam",
     plans: "Pläne",
     getApp: "App laden",
     language: "Sprache",
@@ -13,96 +13,58 @@ const de: Copy = {
     opensStore: "(öffnet den App Store)",
   },
   hero: {
-    badge: "Budgetplanung fürs iPhone – ganz mühelos",
-    h1a: "Wisse, wohin jeder Cent geht.",
-    h1b: "Ganz ohne Tabelle.",
-    sub: "Eine Ausgabe in drei Taps erfassen und den ganzen Monat auf einen Blick sehen: was reinkam, was rausging und wofür. Geld fühlt sich nicht mehr wie Hausaufgabe an – sondern wie Gewinnen.",
-    start: "Kostenlos starten",
+    badge: "Apple-Pay-Zahlungen, ganz von selbst erfasst",
+    h1a: "Mit Apple Pay zahlen.",
+    h1b: "Schon im Budget.",
+    sub: "Jede Apple-Pay-Zahlung landet von selbst in PennySave, ganz ohne Bank-Login. Teile den Monat mit deinem Partner und wisse immer, was noch übrig ist.",
+    start: "Kostenlos laden",
     how: "So funktioniert’s",
-    meta: "iPhone-App · Für immer kostenlos · Kein Bank-Login nötig",
+    meta: "Für immer kostenlos · Kein Bank-Login · Nur für iPhone",
+    now: "jetzt",
+    logged: "Eingetragen als {category}",
   },
   problem: {
-    eyebrow: "KOMMT DIR BEKANNT VOR?",
     title: "Zahltag fühlt sich super an. Der 24. nicht.",
-    items: [
-      {
-        h: "Das Geld ist einfach … weg.",
-        p: "Kaffee, Abos, ein Abendessen durch vier geteilt. Am Monatsende weißt du ehrlich nicht, wo es geblieben ist.",
-      },
-      {
-        h: "Du fühlst dich hinterher – und ein bisschen schuldig.",
-        p: "Jede Budget-App wollte eine Stunde Tipparbeit pro Woche. Du hast sie nicht mehr geöffnet, und die Sorgen kamen zurück.",
-      },
-      {
-        h: "Es sollte nicht so schwer sein.",
-        p: "Sich um sein Geld zu kümmern sollte sich wie Fortschritt anfühlen, nicht wie Strafe. Du verdienst Kontrolle, ohne Buchhalter zu werden.",
-      },
-    ],
+    body: "Du bist nicht schlecht mit Geld. Die anderen Apps wollten eine Stunde Tipparbeit pro Woche, also hast du sie nicht mehr geöffnet. PennySave schreibt das meiste für dich auf, der Rest dauert drei Taps.",
   },
-  guide: {
-    eyebrow: "DU BIST NICHT SCHLECHT MIT GELD",
-    title:
-      "Du hattest nur die falschen Werkzeuge. Wir haben das richtige gebaut.",
-    body: "Wir haben PennySave gemacht, weil wir Apps satt hatten, nach denen wir uns schlechter fühlten. Also haben wir die Arbeit rausgenommen: eine Ausgabe in drei Taps, und das Bild deines Monats ist immer nur einen Blick entfernt.",
-    cards: [
-      [
-        "Budgets, die mitdenken",
-        "Ein Limit pro Woche, Monat oder Jahr – gesamt oder pro Kategorie –, und du siehst immer, was übrig ist. Mit Premium warnt dich die App, bevor du es überschreitest.",
-      ],
-      [
-        "Widgets",
-        "Dein Monat und was in deinen Budgets übrig ist – auf dem Home- oder Sperrbildschirm, dazu ein Button, mit dem du eine Zahlung hinzufügst, ohne die App zu öffnen.",
-      ],
-      [
-        "Belege scannen",
-        "Foto machen – Betrag, Geschäft und Kategorie füllen sich selbst aus.",
-      ],
-      [
-        "KI-Monatsberichte",
-        "Jeden Monat eine verständliche Zusammenfassung: was sich geändert hat und wohin dein Geld ging.",
-      ],
-      [
-        "Geteilte Konten",
-        "Teile mit Partner oder Mitbewohnern – offen und transparent.",
-      ],
-      [
-        "Dein Geld, deine Sprache",
-        "Euro, Pfund, Dollar, HK-Dollar – auf Englisch, Deutsch, Französisch, Spanisch oder Italienisch.",
-      ],
+  ways: {
+    title: "Drei Wege rein. Keiner davon ist Hausaufgabe.",
+    autoTag: "0 Taps · Kostenlos",
+    autoH: "Apple Pay, ganz von selbst erfasst",
+    autoP:
+      "Einmal in Kurzbefehle einrichten, und jede Apple-Pay-Zahlung landet im Konto deiner Wahl, mit einer Kategorie aus deinen bisherigen Zahlungen. Zahlungen bei gesperrtem iPhone erscheinen, sobald du die App öffnest.",
+    steps: [
+      "Wähle das Konto, in dem sie landen sollen",
+      "Sichere die Automation in Kurzbefehle",
+      "Mit Apple Pay zahlen. Fertig.",
     ],
+    tapsTag: "3 Taps · Kostenlos",
+    tapsH: "Bar oder Karte? Drei Taps.",
+    tapsP:
+      "Betrag, Kategorie, sichern. Oder direkt über ein Widget auf dem Home-Bildschirm, ohne die App zu öffnen.",
+    tapsAria: "Drei Taps: Betrag, Kategorie, sichern",
+    receiptTag: "1 Foto",
+    receiptH: "Beleg fotografieren",
+    receiptP: "Betrag, Geschäft und Kategorie füllen sich von selbst aus.",
   },
-  plan: {
-    eyebrow: "DER PLAN",
-    title: "Drei Schritte zu einem entspannteren Monat",
-    step: "SCHRITT",
-    s1h: "In Sekunden erfasst",
-    s1p: "Betrag eintippen, Kategorie wählen, fertig – kostenlos, für immer. Oder direkt über ein Widget auf deinem Homebildschirm. Mit Premium fotografierst du einfach den Beleg.",
-    s2h: "Überblick behalten",
-    s2p: "Dein Monat in einem Bild: tägliche Ausgaben, Einnahmen, Ausgaben und was in jedem Budget übrig ist. Mit Premium schreibt dir die KI am Monatsende einen Bericht.",
-    aiLabel: "KI-Bericht · Premium",
-    taps: "Drei Taps: Betrag, Kategorie, Speichern",
-    aiText:
-      "Auswärts essen liegt 18 % über August – vor allem am Wochenende. Lebensmittel blieben stabil.",
-    s3h: "Gemeinsam teilen",
-    s3p: "Teile ein Konto mit Partner oder Mitbewohnern – alle sehen jede Zahlung und wer sie eingetragen hat.",
+  together: {
+    title: "Ein Budget, zwei iPhones.",
+    body: "Teile ein Konto mit deinem Partner oder deinen Mitbewohnern. Alle sehen jede Zahlung und wer sie hinzugefügt hat, also muss niemand mehr fragen, wer wem was schuldet.",
+    list: [
+      "Gemeinsame Budgets: pro Woche, Monat, Quartal oder Jahr",
+      "Jede Zahlung zeigt, wer sie hinzugefügt hat",
+      "Mit einem Code einladen",
+    ],
+    premium: "Geteilte Konten gehören zu Premium",
   },
-  stakes: {
-    eyebrow: "NÄCHSTER MONAT",
-    title: "Zwei Wege, wie es laufen kann",
-    without: "Ohne Plan",
-    with: "Mit PennySave",
-    bad: [
-      "Zahltag kommt – und am 20. ist das Geld weg.",
-      "Vergessene Abos verlängern sich still weiter.",
-      "Peinliche „Wer schuldet wem?“-Gespräche nach jeder geteilten Rechnung.",
-      "Dieses leise Unbehagen bei jeder Kartenzahlung.",
-    ],
-    good: [
-      "Du weißt genau, wohin das Geld diesen Monat ging – und was im Budget übrig ist.",
-      "Abos überraschen dich nicht mehr – sie stehen klar in deinem Monat.",
-      "Geteilte Kosten sieht jeder, niemand muss hinterherlaufen.",
-      "Geld fühlt sich wie Fortschritt an. Du sparst mit Absicht.",
-    ],
+  month: {
+    title: "Dein ganzer Monat auf einen Blick.",
+    body: "Was reinkam, was rausging und was in jedem Budget übrig ist. Auch auf dem Sperrbildschirm.",
+    example: "Beispielbericht",
+    widgetsH: "Widgets",
+    widgetsP:
+      "Dein Monat, was in deinen Budgets übrig ist, und ein Schnell-Hinzufügen-Button auf Home- und Sperrbildschirm.",
+    widgetLeft: "übrig",
   },
   pricing: {
     eyebrow: "PLÄNE",
@@ -110,6 +72,7 @@ const de: Copy = {
     free: "Kostenlos",
     freeSub: "Für immer. Keine Karte nötig.",
     freeList: [
+      "Apple-Pay-Import",
       "Unbegrenzte Transaktionen",
       "Konten & Kategorien",
       "Monats-Dashboard: ausgegeben, rein, raus, netto",
@@ -118,9 +81,8 @@ const de: Copy = {
     ],
     premiumSub: `${FREE_TRIAL_DAYS} Tage kostenlos testen.`,
     premiumList: [
-      "Alles aus Kostenlos",
       "Belege scannen",
-      "Geteilte Konten",
+      "Geteilte Konten und Budgets",
       "KI-Monatsberichte",
       "Budget-Warnungen, bevor du drüber bist",
     ],
@@ -134,20 +96,12 @@ const de: Copy = {
     badge: `${FREE_TRIAL_DAYS} Tage gratis`,
   },
   road: {
-    eyebrow: "DEMNÄCHST",
-    title: "Was als Nächstes kommt",
-    sub: "PennySave wächst weiter. Daran arbeiten wir gerade.",
     soon: "Bald verfügbar",
     items: [
-      {
-        h: "Frag Siri",
-        p: "Ein KI-Assistent, mit dem du per Siri über deine Budgets und Ausgaben sprichst.",
-      },
-      {
-        h: "Bankkarte verknüpfen",
-        p: "Zahlungen automatisch über Apple FinanceKit. Premium, nur in den USA.",
-      },
+      "Mit Siri über deine Budgets sprechen",
+      "Bankkarten verknüpfen (USA)",
     ],
+    ask: "Fehlt dir etwas? Sag uns, was wir bauen sollen",
   },
   community: {
     eyebrow: "GESTALTE MIT",
@@ -171,7 +125,7 @@ const de: Copy = {
   },
   final: {
     title: "Von „Wo ist es hin?“ zu „Ich hab’s im Griff.“",
-    body: "Dein erster entspannter Monat beginnt mit einem Download. Eine Ausgabe hinzufügen: drei Taps.",
+    body: "Dein erster entspannter Monat beginnt mit einem Download. Die nächste Apple-Pay-Zahlung ist schon gezählt.",
     cta: "PennySave laden – kostenlos",
   },
   foot: {
@@ -181,37 +135,14 @@ const de: Copy = {
   },
   ph: {
     save: "Speichern",
-    all: "Alle Konten",
-    meta: "3 Konten · EUR",
-    month: "September",
-    spent: "AUSGEGEBEN",
-    partial: "1.–24. Sep.",
-    daily: "Täglich · heute gestrichelt",
-    payments: "46 Zahlungen",
-    in: "EIN",
-    out: "AUS",
-    net: "NETTO",
-    tx: "TRANSAKTIONEN",
-    hold: "zum Bearbeiten halten",
-    today: "Heute",
-    yesterday: "Gestern",
-    by: "Eingetragen von",
   },
   cat: {
-    eat: "Auswärts essen",
+    eat: "Essen gehen",
     groc: "Lebensmittel",
-    income: "Einkommen",
-    transport: "Verkehr",
-    everyday: "Alltag",
-    family: "Familie",
   },
   names: {
     cafe: "Corner Café",
     market: "Frischmarkt",
-    dinner: "Essen mit Lena",
-    salary: "Gehalt",
-    metro: "Monatskarte",
-    shop: "Wocheneinkauf",
   },
 };
 

@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import Image from "next/image";
 import logo from "@/app/public/pennysave_logo.png";
 import type { StorePrices } from "@/lib/appStorePrice";
@@ -11,22 +10,19 @@ import {
   type Lang,
 } from "./i18n";
 import { mockData } from "./mock-data";
-import { AddMockup, PhoneMockup, SeeMockup, ShareMockup } from "./mockups";
-import { CommunitySection } from "./community";
-import { StakesToggle } from "./stakes-toggle";
 import {
-  BudgetIcon,
-  CheckIcon,
-  CurrencyIcon,
-  ReceiptIcon,
-  ReportIcon,
-  TeamIcon,
-  WidgetIcon,
-} from "./icons";
+  AddMockup,
+  AutoImportMockup,
+  ReceiptMockup,
+  ScreenPhone,
+  WidgetMockup,
+} from "./mockups";
+import { SCREENS } from "./screens";
+import { CommunitySection } from "./community";
+import { CheckIcon } from "./icons";
 import { SiteFooter, SiteHeader, StoreLink } from "./site-chrome";
 import {
   CARD,
-  EYEBROW,
   GHOST_BUTTON,
   GRADIENT_TEXT,
   PAGE,
@@ -37,18 +33,10 @@ import {
 const H2 =
   "text-[clamp(32px,4.4vw,52px)] leading-[1.1] font-medium tracking-[-.03em] text-balance";
 const LEAD = "text-lg leading-[1.7] text-pretty text-ink-lead";
+const FREE_TAG =
+  "flex h-7 items-center self-start rounded-full border border-mint/40 px-2.5 text-[13px] text-mint";
 const PREMIUM_BADGE =
   "flex h-5 items-center rounded-full bg-orchid/18 px-2 text-[10.5px] font-normal text-orchid-mist";
-
-// Order matches t.guide.cards.
-const GUIDE_CARDS = [
-  { Icon: BudgetIcon, premium: false },
-  { Icon: WidgetIcon, premium: false },
-  { Icon: ReceiptIcon, premium: true },
-  { Icon: ReportIcon, premium: true },
-  { Icon: TeamIcon, premium: true },
-  { Icon: CurrencyIcon, premium: false },
-];
 
 /**
  * The landing page, rendered on the server in the visitor's language. Only the
@@ -72,6 +60,14 @@ export default function LandingPage({
   const periodLabel = premiumPrice && PRICE_PERIOD[lang][premiumPrice.period];
   const currency = premiumPrice?.currency ?? (lang === "en" ? "USD" : "EUR");
   const m = mockData(lang, t, currency);
+  const screens = SCREENS[lang];
+  // The dashboard screen shows US dollars in English and euros otherwise, so
+  // the Apple Pay banner over it does too, whatever the visitor's currency.
+  const coffee = new Intl.NumberFormat(LOCALE[lang], {
+    style: "currency",
+    currency: lang === "en" ? "USD" : "EUR",
+    currencyDisplay: "narrowSymbol",
+  }).format(4.8);
 
   return (
     // The content carries its language from the server; the switcher keeps
@@ -103,7 +99,7 @@ export default function LandingPage({
                   {t.hero.start}
                 </StoreLink>
                 <a
-                  href="#plan"
+                  href="#how"
                   className={`h-[54px] px-6 text-base ${GHOST_BUTTON}`}
                 >
                   {t.hero.how}
@@ -111,126 +107,138 @@ export default function LandingPage({
               </div>
               <span className="text-[13px] text-ink-quiet">{t.hero.meta}</span>
             </div>
-            <PhoneMockup t={t} m={m} />
+            <ScreenPhone
+              src={screens.dashboard}
+              priority
+              banner={{
+                title: `−${coffee} · ${t.names.cafe}`,
+                body: t.hero.logged.replace("{category}", t.cat.eat),
+                now: t.hero.now,
+              }}
+            />
           </div>
         </section>
 
-        {/* Problem: three plain statements, not cards */}
-        <section
-          id="problem"
-          className="scroll-mt-20 border-t border-white/6 bg-night px-6 py-24"
-        >
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-14">
-            <div className="flex max-w-[760px] flex-col gap-4">
-              <span className={EYEBROW}>{t.problem.eyebrow}</span>
-              <h2 className={H2}>{t.problem.title}</h2>
-            </div>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-12 gap-y-10">
-              {t.problem.items.map((p) => (
-                <div
-                  key={p.h}
-                  className="flex flex-col gap-3 border-t border-white/12 pt-6"
-                >
-                  <h3 className="text-[22px] leading-[1.3] font-medium text-balance">
-                    {p.h}
+        {/* Problem: one plain statement instead of a list of worries */}
+        <section className="border-y border-white/6 bg-night px-6 py-[72px]">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] items-start gap-x-14 gap-y-8">
+            <h2 className="text-[clamp(30px,3.6vw,44px)] leading-[1.12] font-medium tracking-[-.03em] text-balance">
+              {t.problem.title}
+            </h2>
+            <p className={`max-w-[560px] ${LEAD}`}>{t.problem.body}</p>
+          </div>
+        </section>
+
+        {/* Three ways in: Apple Pay leads, manual and receipt follow */}
+        <section id="how" className="scroll-mt-16 px-6 py-[104px]">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-12">
+            <h2 className={`max-w-[760px] ${H2}`}>{t.ways.title}</h2>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,460px),1fr))] gap-5">
+              <div
+                className={`relative row-span-2 flex flex-col gap-[18px] overflow-hidden rounded-[32px] p-[34px] ${CARD}`}
+              >
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_55%_at_50%_100%,rgba(225,85,224,.22),transparent_70%)]" />
+                <span className={`relative ${FREE_TAG}`}>{t.ways.autoTag}</span>
+                <h3 className="relative text-[28px] leading-[1.2] font-medium tracking-[-.02em]">
+                  {t.ways.autoH}
+                </h3>
+                <p className="relative max-w-[460px] text-[15px] leading-[1.7] text-pretty text-ink-muted">
+                  {t.ways.autoP}
+                </p>
+                <div className="relative py-2">
+                  <AutoImportMockup t={t} m={m} />
+                </div>
+                <ol className="relative mt-auto flex flex-col gap-2.5">
+                  {t.ways.steps.map((step, i) => (
+                    <li
+                      key={step}
+                      className="flex items-center gap-3.5 rounded-[18px] border border-white/10 bg-white/4 px-4 py-3.5 text-[14.5px] text-ink-strong"
+                    >
+                      <span className="flex size-7 flex-none items-center justify-center rounded-full border border-orchid-mist/50 text-[13px] text-orchid-mist">
+                        {i + 1}
+                      </span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div
+                className={`flex flex-wrap items-center gap-6 rounded-[28px] p-[30px] ${CARD}`}
+              >
+                <div className="flex flex-[1_1_220px] flex-col gap-2.5">
+                  <span className={FREE_TAG}>{t.ways.tapsTag}</span>
+                  <h3 className="text-[22px] leading-[1.3] font-medium">
+                    {t.ways.tapsH}
                   </h3>
                   <p className="text-[15px] leading-[1.7] text-pretty text-ink-muted">
-                    {p.p}
+                    {t.ways.tapsP}
                   </p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Guide */}
-        <section className="relative px-6 py-[104px]">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_70%_at_0%_50%,rgba(174,102,232,.16),transparent_70%)]" />
-          <div className="relative mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] items-center gap-14">
-            <div className="flex flex-col gap-5">
-              <span className={EYEBROW}>{t.guide.eyebrow}</span>
-              <h2 className={H2}>{t.guide.title}</h2>
-              <p className={`max-w-[540px] ${LEAD}`}>{t.guide.body}</p>
-            </div>
-            {/* An odd card out spans the row instead of sitting alone in it */}
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))] gap-3.5 [&>:last-child:nth-child(odd)]:col-span-full">
-              {t.guide.cards.map(([h, p], i) => {
-                const { Icon, premium } = GUIDE_CARDS[i] ?? {};
-                return (
-                  <div
-                    key={h}
-                    className="flex flex-col gap-3 rounded-3xl border border-white/10 bg-white/4 p-[22px]"
-                  >
-                    {Icon && <Icon className="text-white" />}
-                    <h3 className="flex flex-wrap items-center gap-2 text-base font-medium">
-                      {h}
-                      {premium && (
-                        <span className={PREMIUM_BADGE}>Premium</span>
-                      )}
-                    </h3>
-                    <p className="text-[13.5px] leading-[1.6] text-pretty text-ink-muted">
-                      {p}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Plan */}
-        <section
-          id="plan"
-          className="scroll-mt-20 border-y border-white/6 bg-night px-6 py-[104px]"
-        >
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-[52px]">
-            <div className="flex flex-col items-center gap-4 text-center">
-              <span className={EYEBROW}>{t.plan.eyebrow}</span>
-              <h2 className={`max-w-[780px] ${H2}`}>{t.plan.title}</h2>
-            </div>
-            <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-5">
-              <StepCard
-                glow="rgba(225,85,224,.22)"
-                visual={<AddMockup t={t} m={m} />}
-                step={`${t.plan.step} 1`}
-                title={t.plan.s1h}
-                body={t.plan.s1p}
-              />
-              <StepCard
-                glow="rgba(174,102,232,.22)"
-                visual={<SeeMockup t={t} m={m} />}
-                step={`${t.plan.step} 2`}
-                title={t.plan.s2h}
-                body={t.plan.s2p}
-              />
-              <StepCard
-                glow="rgba(228,130,155,.22)"
-                visual={<ShareMockup t={t} m={m} />}
-                step={`${t.plan.step} 3`}
-                title={t.plan.s3h}
-                body={t.plan.s3p}
-                premium
-              />
-            </ol>
-            <div className="flex justify-center">
-              <StoreLink
-                t={t}
-                className={`h-[54px] px-7 text-base ${PRIMARY_BUTTON}`}
+                <AddMockup t={t} m={m} />
+              </div>
+              <div
+                className={`flex flex-wrap items-center gap-6 rounded-[28px] p-[30px] ${CARD}`}
               >
-                {t.hero.start}
-              </StoreLink>
+                <div className="flex flex-[1_1_220px] flex-col gap-2.5">
+                  <span className="flex items-center gap-2 text-[13px] text-ink-muted">
+                    {t.ways.receiptTag}
+                    <span className={PREMIUM_BADGE}>Premium</span>
+                  </span>
+                  <h3 className="text-[22px] leading-[1.3] font-medium">
+                    {t.ways.receiptH}
+                  </h3>
+                  <p className="text-[15px] leading-[1.7] text-pretty text-ink-muted">
+                    {t.ways.receiptP}
+                  </p>
+                </div>
+                <ReceiptMockup t={t} m={m} />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Stakes: opens on the calm side; the other side is one tap away */}
-        <section className="px-6 py-[104px]">
-          <div className="mx-auto flex max-w-[960px] flex-col items-center gap-9">
-            <div className="flex flex-col items-center gap-4 text-center">
-              <span className={EYEBROW}>{t.stakes.eyebrow}</span>
-              <h2 className={H2}>{t.stakes.title}</h2>
+        {/* Together: shared accounts for couples and flatmates */}
+        <section
+          id="together"
+          className="scroll-mt-16 border-t border-white/6 bg-night px-6 py-[104px]"
+        >
+          <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] items-center gap-14">
+            <ScreenPhone src={screens.budgets} />
+            <div className="flex flex-col gap-[22px]">
+              <h2 className={H2}>{t.together.title}</h2>
+              <p className={`max-w-[520px] ${LEAD}`}>{t.together.body}</p>
+              <FeatureList
+                items={t.together.list}
+                checkClassName="text-orchid"
+              />
+              <span className="flex h-[26px] items-center self-start rounded-full bg-orchid/18 px-3 text-xs text-orchid-mist">
+                {t.together.premium}
+              </span>
             </div>
-            <StakesToggle stakes={t.stakes} />
+          </div>
+        </section>
+
+        {/* Month: the dashboard, the AI report and widgets */}
+        <section className="px-6 py-[104px]">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] items-center gap-14">
+            <div className="flex flex-col gap-5">
+              <h2 className={H2}>{t.month.title}</h2>
+              <p className={`max-w-[540px] ${LEAD}`}>{t.month.body}</p>
+              <div className="mt-4 flex items-center gap-5">
+                <WidgetMockup t={t} m={m} />
+                <div className="flex flex-col gap-2">
+                  <h3 className="text-xl font-medium">{t.month.widgetsH}</h3>
+                  <p className="max-w-[320px] text-[15px] leading-[1.7] text-pretty text-ink-muted">
+                    {t.month.widgetsP}
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="relative flex flex-col items-center gap-4">
+              <div className="pointer-events-none absolute inset-[-20%] bg-[radial-gradient(50%_50%_at_50%_45%,rgba(174,102,232,.2),transparent_70%)]" />
+              <ScreenPhone src={screens.report} className="relative" />
+              <span className="text-xs text-ink-quiet">{t.month.example}</span>
+            </div>
           </div>
         </section>
 
@@ -240,10 +248,7 @@ export default function LandingPage({
           className="scroll-mt-20 border-t border-white/6 bg-night px-6 py-[104px]"
         >
           <div className="mx-auto flex max-w-[960px] flex-col gap-11">
-            <div className="flex flex-col items-center gap-4 text-center">
-              <span className={EYEBROW}>{t.pricing.eyebrow}</span>
-              <h2 className={H2}>{t.pricing.title}</h2>
-            </div>
+            <h2 className={`text-center ${H2}`}>{t.pricing.title}</h2>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-5">
               <div
                 className={`flex flex-col gap-[22px] rounded-[32px] p-[34px] ${CARD}`}
@@ -345,36 +350,24 @@ export default function LandingPage({
           </div>
         </section>
 
-        {/* Roadmap: an epilogue after the close, so it never stands between
+        {/* Roadmap: one line after the close, so it never stands between
             the visitor and the download */}
-        <section
-          id="roadmap"
-          className="border-t border-white/6 px-6 py-[104px]"
-        >
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-11">
-            <div className="flex max-w-[760px] flex-col gap-4">
-              <span className={EYEBROW}>{t.road.eyebrow}</span>
-              <h2 className={H2}>{t.road.title}</h2>
-              <p className={LEAD}>{t.road.sub}</p>
-            </div>
-            <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-x-12 gap-y-10">
-              {t.road.items.map((r) => (
-                <li
-                  key={r.h}
-                  className="flex flex-col gap-3 border-t border-dashed border-white/20 pt-6"
-                >
-                  <span className="flex h-6 items-center self-start rounded-full border border-white/20 px-2.5 text-[11px] text-ink-label">
-                    {t.road.soon}
-                  </span>
-                  <h3 className="text-[22px] leading-[1.3] font-medium">
-                    {r.h}
-                  </h3>
-                  <p className="text-[15px] leading-[1.7] text-pretty text-ink-muted">
-                    {r.p}
-                  </p>
-                </li>
+        <section id="roadmap" className="border-t border-white/6 px-6 py-14">
+          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-10 gap-y-4">
+            <span className="flex h-6 items-center rounded-full border border-dashed border-white/30 px-2.5 text-[11px] text-ink-label">
+              {t.road.soon}
+            </span>
+            <ul className="flex flex-wrap gap-x-10 gap-y-3 text-[15px] text-ink-lead">
+              {t.road.items.map((item) => (
+                <li key={item}>{item}</li>
               ))}
             </ul>
+            <a
+              href="#feedback"
+              className="text-[15px] text-rose transition-colors hover:text-orchid-mist md:ml-auto"
+            >
+              {t.road.ask} →
+            </a>
           </div>
         </section>
 
@@ -383,47 +376,6 @@ export default function LandingPage({
 
       <SiteFooter t={t} />
     </div>
-  );
-}
-
-function StepCard({
-  glow,
-  visual,
-  step,
-  title,
-  body,
-  premium = false,
-}: {
-  glow: string;
-  visual: ReactNode;
-  step: string;
-  title: string;
-  body: string;
-  premium?: boolean;
-}) {
-  return (
-    <li className={`flex flex-col overflow-hidden rounded-[32px] ${CARD}`}>
-      <div
-        className="flex h-[280px] items-center justify-center p-[22px]"
-        style={{
-          background: `radial-gradient(80% 80% at 50% 0%, ${glow}, transparent 70%)`,
-        }}
-      >
-        {visual}
-      </div>
-      <div className="flex flex-col gap-2.5 px-7 pt-[26px] pb-[30px]">
-        <span className="text-xs font-medium tracking-[.14em] text-orchid">
-          {step}
-        </span>
-        <h3 className="flex flex-wrap items-center gap-2.5 text-[22px] font-medium">
-          {title}
-          {premium && <span className={PREMIUM_BADGE}>Premium</span>}
-        </h3>
-        <p className="text-[15px] leading-[1.7] text-pretty text-ink-muted">
-          {body}
-        </p>
-      </div>
-    </li>
   );
 }
 

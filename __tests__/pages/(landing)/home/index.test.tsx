@@ -47,7 +47,7 @@ describe("HomePage", () => {
   it("renders in English by default", async () => {
     await renderPage();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Know where every penny goes.",
+      "Pay with Apple Pay.",
     );
   });
 
@@ -55,7 +55,7 @@ describe("HomePage", () => {
     request.cookie = "de";
     await renderPage();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Wisse, wohin jeder Cent geht.",
+      "Mit Apple Pay zahlen.",
     );
   });
 

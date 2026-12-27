@@ -223,3 +223,15 @@ export const CrossIcon = (props: SVGProps<SVGSVGElement>) => (
     />
   </svg>
 );
+
+/** Contactless waves: marks a payment that came in through Apple Pay. */
+export const ContactlessIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg {...base} width={16} height={16} {...props}>
+    <path
+      d="M8 7.5a6.5 6.5 0 0 1 0 9M12 5a10 10 0 0 1 0 14M4.5 10a3 3 0 0 1 0 4"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    />
+  </svg>
+);
