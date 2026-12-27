@@ -281,7 +281,7 @@ export function AddMockup({ t, m }: Props) {
         </span>
       </div>
       <span className="tap-category flex h-6 items-center self-start rounded-full bg-[rgba(225,85,224,.18)] px-2.5 text-[11px] whitespace-nowrap text-orchid-mist">
-        ☕ {t.cat.eat}
+        🍽️ {t.cat.eat}
       </span>
       <div className="grid grid-cols-3 gap-1">
         {m.keys.map((k) => (

@@ -114,7 +114,7 @@ export default function LandingPage({
                 priority
                 banner={{
                   title: "−$4.80 · Blue Door Coffee",
-                  body: t.hero.logged.replace("{category}", "Coffee"),
+                  body: t.hero.logged.replace("{category}", t.cat.eat),
                   now: t.hero.now,
                 }}
               />

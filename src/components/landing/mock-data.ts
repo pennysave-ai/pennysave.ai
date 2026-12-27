@@ -65,7 +65,7 @@ export function mockData(lang: Lang, t: Copy, currency: string) {
     ],
     transactions: [
       {
-        e: "☕",
+        e: "🍽️",
         n: n.cafe,
         c: `${c.eat} · ${c.everyday}`,
         a: money(4.1),
@@ -85,7 +85,7 @@ export function mockData(lang: Lang, t: Copy, currency: string) {
         applePay: false,
       },
       {
-        e: "🍝",
+        e: "🍽️",
         n: n.dinner,
         c: `Anna · ${c.eat} · ${c.family}`,
         a: money(26.5),
@@ -117,7 +117,7 @@ export function mockData(lang: Lang, t: Copy, currency: string) {
     ],
     shared: [
       {
-        e: "🍝",
+        e: "🍽️",
         n: n.dinner,
         by: `${t.ph.by} Anna`,
         i: "AK",
@@ -135,7 +135,7 @@ export function mockData(lang: Lang, t: Copy, currency: string) {
         applePay: false,
       },
       {
-        e: "☕",
+        e: "🍽️",
         n: n.cafe,
         by: `${t.ph.by} Anna`,
         i: "AK",
